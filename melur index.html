@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Melur Medical Centre | மேலூர் மெடிக்கல் சென்டர்</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,600&family=Jost:wght@300;400;500;600&family=Noto+Serif+Tamil:wght@400;600;700&display=swap" rel="stylesheet"/>
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+:root{
+  --navy:#081C3A;
+  --navy-mid:#0E2A50;
+  --navy-light:#163566;
+  --gold:#C9963A;
+  --gold-light:#E8B96A;
+  --gold-pale:#F5E8CC;
+  --cream:#FDFAF4;
+  --white:#FFFFFF;
+  --text-dark:#0D1B2A;
+  --text-mid:#3A4A5C;
+  --text-muted:#7A8A9A;
+  --border-light:rgba(201,150,58,0.2);
+  --shadow-gold:0 4px 30px rgba(201,150,58,0.12);
+  --shadow-navy:0 8px 40px rgba(8,28,58,0.15);
+}
+html{scroll-behavior:smooth;}
+body{font-family:'Jost',sans-serif;background:var(--cream);color:var(--text-dark);overflow-x:hidden;}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:5px;}
+::-webkit-scrollbar-track{background:var(--navy);}
+::-webkit-scrollbar-thumb{background:var(--gold);border-radius:10px;}
+
+/* NAVIGATION */
+nav{position:fixed;top:0;left:0;right:0;z-index:1000;padding:0 5%;display:flex;align-items:center;justify-content:space-between;height:72px;background:rgba(8,28,58,0.96);backdrop-filter:blur(12px);border-bottom:1px solid rgba(201,150,58,0.15);transition:all 0.3s;}
+nav.scrolled{height:60px;background:rgba(8,28,58,0.99);}
+.nav-logo{display:flex;align-items:center;gap:12px;text-decoration:none;}
+.nav-logo-icon{width:40px;height:40px;background:linear-gradient(135deg,var(--gold),var(--gold-light));border-radius:50%;display:flex;align-items:center;justify-content:center;font-family:'Cormorant Garamond',serif;font-size:18px;font-weight:700;color:var(--navy);flex-shrink:0;}
+.nav-logo-text{display:flex;flex-direction:column;line-height:1.1;}
+.nav-logo-en{font-family:'Jost',sans-serif;font-size:13px;font-weight:600;color:var(--white);letter-spacing:0.05em;}
+.nav-logo-ta{font-family:'Noto Serif Tamil',serif;font-size:11px;color:var(--gold-light);letter-spacing:0.02em;}
+.nav-links{display:flex;align-items:center;gap:32px;list-style:none;}
+.nav-links a{font-size:13px;font-weight:500;color:rgba(255,255,255,0.75);text-decoration:none;letter-spacing:0.08em;text-transform:uppercase;transition:color 0.2s;}
+.nav-links a:hover{color:var(--gold-light);}
+.nav-emergency{background:linear-gradient(135deg,#C0392B,#E74C3C);color:white;padding:9px 20px;border-radius:4px;font-size:12px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;text-decoration:none;display:flex;align-items:center;gap:8px;transition:all 0.2s;}
+.nav-emergency:hover{transform:translateY(-1px);box-shadow:0 4px 15px rgba(231,76,60,0.4);}
+.pulse-dot{width:8px;height:8px;background:white;border-radius:50%;animation:pulse 1.5s infinite;}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:0.6;transform:scale(1.4);}}
+
+/* EMERGENCY STRIP */
+.emergency-strip{position:fixed;top:72px;left:0;right:0;z-index:999;background:linear-gradient(90deg,#C0392B,#E74C3C,#C0392B);background-size:200% 100%;animation:stripMove 4s linear infinite;padding:10px 5%;display:flex;align-items:center;justify-content:center;gap:40px;}
+@keyframes stripMove{0%{background-position:0% 0%;}100%{background-position:200% 0%;}}
+.strip-item{display:flex;align-items:center;gap:10px;color:white;font-size:13px;font-weight:500;letter-spacing:0.04em;}
+.strip-icon{font-size:16px;}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--navy);display:flex;align-items:center;position:relative;overflow:hidden;padding-top:120px;}
+.hero-bg-pattern{position:absolute;inset:0;opacity:0.04;background-image:repeating-linear-gradient(45deg,var(--gold) 0,var(--gold) 1px,transparent 0,transparent 50%);background-size:24px 24px;}
+.hero-circle-1{position:absolute;right:-200px;top:-200px;width:700px;height:700px;border-radius:50%;background:radial-gradient(circle,rgba(201,150,58,0.08) 0%,transparent 70%);}
+.hero-circle-2{position:absolute;left:-100px;bottom:-150px;width:500px;height:500px;border-radius:50%;background:radial-gradient(circle,rgba(22,53,102,0.8) 0%,transparent 70%);}
+.hero-content{position:relative;z-index:2;width:90%;max-width:1200px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.hero-left{}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:rgba(201,150,58,0.12);border:1px solid rgba(201,150,58,0.3);padding:8px 18px;border-radius:50px;margin-bottom:32px;}
+.hero-badge-dot{width:6px;height:6px;background:var(--gold);border-radius:50%;}
+.hero-badge span{font-size:12px;font-weight:500;color:var(--gold-light);letter-spacing:0.1em;text-transform:uppercase;}
+.hero-title-en{font-family:'Cormorant Garamond',serif;font-size:clamp(42px,5.5vw,72px);font-weight:600;color:var(--white);line-height:1.1;margin-bottom:12px;}
+.hero-title-en em{font-style:italic;color:var(--gold-light);}
+.hero-title-ta{font-family:'Noto Serif Tamil',serif;font-size:clamp(20px,2.5vw,32px);font-weight:400;color:rgba(255,255,255,0.55);margin-bottom:28px;letter-spacing:0.02em;}
+.hero-desc{font-size:15px;font-weight:300;color:rgba(255,255,255,0.65);line-height:1.85;max-width:480px;margin-bottom:44px;}
+.hero-actions{display:flex;gap:16px;flex-wrap:wrap;}
+.btn-primary{display:inline-flex;align-items:center;gap:10px;background:linear-gradient(135deg,var(--gold),var(--gold-light));color:var(--navy);padding:14px 32px;border-radius:4px;font-size:14px;font-weight:600;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;transition:all 0.3s;}
+.btn-primary:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(201,150,58,0.35);}
+.btn-outline{display:inline-flex;align-items:center;gap:10px;border:1px solid rgba(255,255,255,0.3);color:rgba(255,255,255,0.85);padding:14px 32px;border-radius:4px;font-size:14px;font-weight:500;letter-spacing:0.06em;text-transform:uppercase;text-decoration:none;transition:all 0.3s;}
+.btn-outline:hover{border-color:var(--gold);color:var(--gold-light);background:rgba(201,150,58,0.06);}
+
+/* HERO STATS CARD */
+.hero-right{display:flex;justify-content:center;}
+.hero-card{background:rgba(255,255,255,0.04);border:1px solid rgba(201,150,58,0.2);border-radius:16px;padding:40px;backdrop-filter:blur(10px);width:100%;max-width:380px;}
+.hero-card-header{display:flex;align-items:center;justify-content:space-between;margin-bottom:32px;}
+.hero-card-title{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--white);}
+.open-badge{background:rgba(39,174,96,0.15);border:1px solid rgba(39,174,96,0.3);color:#5ECA8A;padding:5px 14px;border-radius:50px;font-size:11px;font-weight:600;letter-spacing:0.08em;display:flex;align-items:center;gap:6px;}
+.open-dot{width:6px;height:6px;background:#5ECA8A;border-radius:50%;animation:pulse 2s infinite;}
+.stat-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:28px;}
+.stat-item{background:rgba(255,255,255,0.05);border:1px solid rgba(201,150,58,0.12);border-radius:10px;padding:20px 16px;text-align:center;}
+.stat-number{font-family:'Cormorant Garamond',serif;font-size:32px;font-weight:700;color:var(--gold-light);line-height:1;}
+.stat-label-en{font-size:11px;font-weight:500;color:rgba(255,255,255,0.5);letter-spacing:0.06em;text-transform:uppercase;margin-top:6px;}
+.stat-label-ta{font-family:'Noto Serif Tamil',serif;font-size:10px;color:rgba(255,255,255,0.3);margin-top:2px;}
+.hero-card-address{display:flex;align-items:flex-start;gap:12px;padding-top:20px;border-top:1px solid rgba(201,150,58,0.12);}
+.address-icon{color:var(--gold);font-size:18px;margin-top:2px;flex-shrink:0;}
+.address-en{font-size:13px;color:rgba(255,255,255,0.65);line-height:1.6;}
+.address-ta{font-family:'Noto Serif Tamil',serif;font-size:12px;color:rgba(255,255,255,0.35);margin-top:2px;}
+
+/* SECTION COMMON */
+.section{padding:100px 5%;}
+.section-inner{max-width:1200px;margin:0 auto;}
+.section-tag{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;}
+.section-tag::before{content:'';width:30px;height:1px;background:var(--gold);}
+.section-tag span{font-size:12px;font-weight:600;color:var(--gold);letter-spacing:0.15em;text-transform:uppercase;}
+.section-title-en{font-family:'Cormorant Garamond',serif;font-size:clamp(32px,4vw,52px);font-weight:600;color:var(--text-dark);line-height:1.15;margin-bottom:8px;}
+.section-title-ta{font-family:'Noto Serif Tamil',serif;font-size:clamp(16px,2vw,22px);color:var(--text-muted);margin-bottom:20px;}
+.section-divider{width:60px;height:2px;background:linear-gradient(90deg,var(--gold),var(--gold-pale));margin-bottom:28px;}
+.section-desc{font-size:15px;color:var(--text-mid);line-height:1.85;max-width:600px;}
+
+/* ABOUT */
+.about{background:var(--white);}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:80px;align-items:center;}
+.about-visual{position:relative;}
+.about-img-box{background:linear-gradient(135deg,var(--navy),var(--navy-mid));border-radius:16px;aspect-ratio:4/5;max-height:500px;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+.about-img-pattern{position:absolute;inset:0;opacity:0.06;background-image:repeating-linear-gradient(45deg,var(--gold) 0,var(--gold) 1px,transparent 0,transparent 30px);background-size:30px 30px;}
+.about-img-content{position:relative;z-index:1;text-align:center;padding:40px;}
+.about-cross{font-size:80px;color:rgba(201,150,58,0.3);margin-bottom:24px;}
+.about-img-text{font-family:'Cormorant Garamond',serif;font-size:24px;font-weight:600;color:rgba(255,255,255,0.7);line-height:1.4;}
+.about-women-badge{position:absolute;top:24px;right:-20px;background:var(--gold);color:var(--navy);padding:12px 20px;border-radius:8px;font-size:12px;font-weight:700;letter-spacing:0.06em;text-transform:uppercase;box-shadow:var(--shadow-gold);transform:rotate(3deg);}
+.about-year-badge{position:absolute;bottom:30px;left:-20px;background:var(--navy);border:1px solid var(--border-light);color:var(--white);padding:16px 20px;border-radius:10px;text-align:center;box-shadow:var(--shadow-navy);}
+.about-year{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:700;color:var(--gold-light);}
+.about-year-label{font-size:11px;color:rgba(255,255,255,0.5);letter-spacing:0.08em;text-transform:uppercase;margin-top:2px;}
+.about-points{margin-top:32px;display:flex;flex-direction:column;gap:16px;}
+.about-point{display:flex;align-items:flex-start;gap:14px;padding:16px;background:var(--cream);border-radius:10px;border-left:3px solid var(--gold);}
+.about-point-icon{font-size:20px;color:var(--gold);flex-shrink:0;margin-top:2px;}
+.about-point-en{font-size:14px;font-weight:500;color:var(--text-dark);}
+.about-point-ta{font-family:'Noto Serif Tamil',serif;font-size:12px;color:var(--text-muted);margin-top:2px;}
+
+/* SERVICES */
+.services{background:var(--cream);}
+.services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;margin-top:56px;}
+.service-card{background:var(--white);border:1px solid rgba(8,28,58,0.08);border-radius:14px;padding:36px 28px;position:relative;overflow:hidden;transition:all 0.3s;cursor:default;}
+.service-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,var(--gold),var(--gold-light));transform:scaleX(0);transform-origin:left;transition:transform 0.3s;}
+.service-card:hover{transform:translateY(-4px);box-shadow:var(--shadow-gold);border-color:var(--border-light);}
+.service-card:hover::before{transform:scaleX(1);}
+.service-icon-wrap{width:60px;height:60px;background:linear-gradient(135deg,var(--gold-pale),#F0E0B0);border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:26px;margin-bottom:20px;}
+.service-title-en{font-family:'Cormorant Garamond',serif;font-size:20px;font-weight:600;color:var(--text-dark);margin-bottom:4px;}
+.service-title-ta{font-family:'Noto Serif Tamil',serif;font-size:13px;color:var(--text-muted);margin-bottom:12px;}
+.service-desc{font-size:13px;color:var(--text-mid);line-height:1.7;}
+
+/* WHY US */
+.why{background:var(--navy);color:var(--white);}
+.why .section-title-en{color:var(--white);}
+.why .section-title-ta{color:rgba(255,255,255,0.45);}
+.why .section-desc{color:rgba(255,255,255,0.6);}
+.why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;margin-top:56px;}
+.why-card{background:rgba(255,255,255,0.04);border:1px solid rgba(201,150,58,0.15);border-radius:14px;padding:32px 24px;transition:all 0.3s;}
+.why-card:hover{background:rgba(201,150,58,0.06);border-color:rgba(201,150,58,0.35);}
+.why-number{font-family:'Cormorant Garamond',serif;font-size:48px;font-weight:700;color:rgba(201,150,58,0.2);line-height:1;margin-bottom:16px;}
+.why-title-en{font-size:15px;font-weight:600;color:var(--white);margin-bottom:4px;}
+.why-title-ta{font-family:'Noto Serif Tamil',serif;font-size:12px;color:rgba(255,255,255,0.35);margin-bottom:10px;}
+.why-desc{font-size:13px;color:rgba(255,255,255,0.5);line-height:1.7;}
+
+/* APPOINTMENT */
+.appointment{background:var(--white);}
+.appointment-grid{display:grid;grid-template-columns:1fr 1.2fr;gap:80px;align-items:start;}
+.appt-info{}
+.appt-info-card{background:var(--navy);border-radius:16px;padding:40px;margin-top:40px;}
+.appt-info-item{display:flex;align-items:flex-start;gap:16px;padding:16px 0;border-bottom:1px solid rgba(255,255,255,0.06);}
+.appt-info-item:last-child{border-bottom:none;}
+.appt-info-icon{font-size:22px;color:var(--gold);flex-shrink:0;margin-top:2px;}
+.appt-info-label-en{font-size:12px;font-weight:600;color:rgba(255,255,255,0.4);letter-spacing:0.08em;text-transform:uppercase;margin-bottom:4px;}
+.appt-info-label-ta{font-family:'Noto Serif Tamil',serif;font-size:11px;color:rgba(255,255,255,0.25);margin-bottom:4px;}
+.appt-info-value{font-size:14px;color:rgba(255,255,255,0.8);}
+
+/* FORM */
+.appt-form{background:var(--cream);border-radius:16px;padding:48px 40px;border:1px solid rgba(8,28,58,0.08);}
+.form-title{font-family:'Cormorant Garamond',serif;font-size:28px;font-weight:600;color:var(--text-dark);margin-bottom:4px;}
+.form-title-ta{font-family:'Noto Serif Tamil',serif;font-size:15px;color:var(--text-muted);margin-bottom:28px;}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:16px;}
+.form-group{margin-bottom:20px;}
+.form-label{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--text-mid);letter-spacing:0.06em;text-transform:uppercase;margin-bottom:8px;}
+.form-label-ta{font-family:'Noto Serif Tamil',serif;font-size:11px;font-weight:400;color:var(--text-muted);text-transform:none;letter-spacing:0;}
+.form-input{width:100%;padding:13px 16px;background:var(--white);border:1px solid rgba(8,28,58,0.12);border-radius:8px;font-family:'Jost',sans-serif;font-size:14px;color:var(--text-dark);outline:none;transition:border-color 0.2s;}
+.form-input:focus{border-color:var(--gold);box-shadow:0 0 0 3px rgba(201,150,58,0.1);}
+.form-input::placeholder{color:var(--text-muted);}
+select.form-input{cursor:pointer;appearance:none;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' fill='none'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%237A8A9A' stroke-width='1.5' stroke-linecap='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 16px center;}
+textarea.form-input{resize:vertical;min-height:100px;}
+.form-submit{width:100%;padding:16px;background:linear-gradient(135deg,var(--navy),var(--navy-mid));color:var(--white);border:none;border-radius:8px;font-family:'Jost',sans-serif;font-size:14px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;cursor:pointer;transition:all 0.3s;margin-top:8px;position:relative;overflow:hidden;}
+.form-submit::after{content:'→';margin-left:10px;transition:transform 0.2s;display:inline-block;}
+.form-submit:hover{background:linear-gradient(135deg,var(--navy-mid),var(--navy-light));transform:translateY(-1px);box-shadow:var(--shadow-navy);}
+.form-submit:hover::after{transform:translateX(4px);}
+
+/* SUCCESS MESSAGE */
+.form-success{display:none;text-align:center;padding:40px 20px;}
+.form-success-icon{font-size:48px;margin-bottom:16px;}
+.form-success-title{font-family:'Cormorant Garamond',serif;font-size:26px;font-weight:600;color:var(--text-dark);margin-bottom:8px;}
+.form-success-ta{font-family:'Noto Serif Tamil',serif;font-size:14px;color:var(--text-muted);}
+
+/* EMERGENCY SECTION */
+.emergency{background:linear-gradient(135deg,#8B0000,#C0392B);color:white;padding:80px 5%;text-align:center;position:relative;overflow:hidden;}
+.emergency::before{content:'';position:absolute;inset:0;background-image:repeating-linear-gradient(45deg,rgba(255,255,255,0.03) 0,rgba(255,255,255,0.03) 1px,transparent 0,transparent 40px);background-size:40px 40px;}
+.emergency-inner{position:relative;z-index:1;max-width:800px;margin:0 auto;}
+.emergency-label{font-size:12px;font-weight:600;letter-spacing:0.2em;text-transform:uppercase;color:rgba(255,255,255,0.6);margin-bottom:16px;}
+.emergency-title-en{font-family:'Cormorant Garamond',serif;font-size:clamp(36px,5vw,64px);font-weight:700;margin-bottom:8px;line-height:1.1;}
+.emergency-title-ta{font-family:'Noto Serif Tamil',serif;font-size:clamp(18px,2.5vw,28px);color:rgba(255,255,255,0.6);margin-bottom:32px;}
+.emergency-cta{display:inline-flex;align-items:center;gap:12px;background:rgba(255,255,255,0.15);border:2px solid rgba(255,255,255,0.4);color:white;padding:16px 36px;border-radius:8px;font-size:16px;font-weight:600;letter-spacing:0.06em;text-decoration:none;text-transform:uppercase;transition:all 0.3s;}
+.emergency-cta:hover{background:white;color:#C0392B;}
+
+/* FOOTER */
+footer{background:var(--navy);padding:64px 5% 32px;color:rgba(255,255,255,0.65);}
+.footer-grid{display:grid;grid-template-columns:2fr 1fr 1fr;gap:60px;max-width:1200px;margin:0 auto;padding-bottom:48px;border-bottom:1px solid rgba(201,150,58,0.12);}
+.footer-brand-name{font-family:'Cormorant Garamond',serif;font-size:22px;font-weight:600;color:white;margin-bottom:4px;}
+.footer-brand-ta{font-family:'Noto Serif Tamil',serif;font-size:14px;color:rgba(255,255,255,0.35);margin-bottom:16px;}
+.footer-brand-desc{font-size:13px;line-height:1.8;max-width:300px;}
+.footer-heading{font-size:12px;font-weight:600;color:var(--gold-light);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:20px;}
+.footer-links{list-style:none;display:flex;flex-direction:column;gap:10px;}
+.footer-links a{font-size:13px;color:rgba(255,255,255,0.5);text-decoration:none;transition:color 0.2s;}
+.footer-links a:hover{color:var(--gold-light);}
+.footer-info-item{display:flex;align-items:flex-start;gap:10px;margin-bottom:12px;font-size:13px;}
+.footer-info-icon{color:var(--gold);flex-shrink:0;margin-top:1px;font-size:15px;}
+.footer-bottom{max-width:1200px;margin:28px auto 0;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:16px;}
+.footer-copy{font-size:12px;color:rgba(255,255,255,0.3);}
+.footer-women{font-size:12px;color:rgba(255,255,255,0.35);display:flex;align-items:center;gap:6px;}
+
+/* ANIMATIONS */
+.fade-up{opacity:0;transform:translateY(30px);transition:opacity 0.7s ease,transform 0.7s ease;}
+.fade-up.visible{opacity:1;transform:translateY(0);}
+.fade-up.d1{transition-delay:0.1s;}
+.fade-up.d2{transition-delay:0.2s;}
+.fade-up.d3{transition-delay:0.3s;}
+.fade-up.d4{transition-delay:0.4s;}
+.fade-up.d5{transition-delay:0.5s;}
+
+/* RESPONSIVE */
+@media(max-width:900px){
+  .nav-links{display:none;}
+  .hero-content{grid-template-columns:1fr;gap:48px;}
+  .hero-right{display:none;}
+  .about-grid,.appointment-grid{grid-template-columns:1fr;}
+  .about-visual{display:none;}
+  .form-row{grid-template-columns:1fr;}
+  .footer-grid{grid-template-columns:1fr;gap:36px;}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">
+    <div class="nav-logo-icon">M</div>
+    <div class="nav-logo-text">
+      <span class="nav-logo-en">Melur Medical Centre</span>
+      <span class="nav-logo-ta">மேலூர் மெடிக்கல் சென்டர்</span>
+    </div>
+  </a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#appointment">Appointment</a></li>
+  </ul>
+  <a href="tel:+91" class="nav-emergency">
+    <span class="pulse-dot"></span>
+    Emergency 24/7
+  </a>
+</nav>
+
+<!-- EMERGENCY STRIP -->
+<div class="emergency-strip">
+  <div class="strip-item">
+    <span class="strip-icon">🚨</span>
+    <span>24/7 Emergency Available &nbsp;·&nbsp; 24 மணி நேர அவசர சிகிச்சை</span>
+  </div>
+  <div class="strip-item" style="opacity:0.75;">
+    <span>712, Trichy Main Rd, Melur, Tamil Nadu 625106</span>
+  </div>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-circle-1"></div>
+  <div class="hero-circle-2"></div>
+  <div class="hero-content">
+    <div class="hero-left fade-up">
+      <div class="hero-badge">
+        <div class="hero-badge-dot"></div>
+        <span>Open 24 Hours · 24 மணி நேரமும் திறந்திருக்கும்</span>
+      </div>
+      <h1 class="hero-title-en">Your Health,<br/>Our <em>Sacred</em> Duty</h1>
+      <p class="hero-title-ta">உங்கள் உடல்நலமே எங்கள் கடமை</p>
+      <p class="hero-desc">Melur Medical Centre delivers compassionate, quality general medicine care to the families of Melur and beyond — with round-the-clock emergency services and a team you can trust.</p>
+      <div class="hero-actions">
+        <a href="#appointment" class="btn-primary">Book Appointment</a>
+        <a href="#services" class="btn-outline">Our Services</a>
+      </div>
+    </div>
+    <div class="hero-right fade-up d2">
+      <div class="hero-card">
+        <div class="hero-card-header">
+          <span class="hero-card-title">Hospital Status</span>
+          <span class="open-badge"><span class="open-dot"></span>Open Now</span>
+        </div>
+        <div class="stat-grid">
+          <div class="stat-item">
+            <div class="stat-number">24</div>
+            <div class="stat-label-en">Hours / Day</div>
+            <div class="stat-label-ta">மணி நேரம்</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">7</div>
+            <div class="stat-label-en">Days / Week</div>
+            <div class="stat-label-ta">நாட்கள்</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number">⭐ 3.6</div>
+            <div class="stat-label-en">Google Rating</div>
+            <div class="stat-label-ta">மதிப்பீடு</div>
+          </div>
+          <div class="stat-item">
+            <div class="stat-number" style="font-size:24px;">♀</div>
+            <div class="stat-label-en">Women-Led</div>
+            <div class="stat-label-ta">பெண் மருத்துவம்</div>
+          </div>
+        </div>
+        <div class="hero-card-address">
+          <span class="address-icon">📍</span>
+          <div>
+            <div class="address-en">712, Trichy Main Road, Melur<br/>Tamil Nadu - 625106</div>
+            <div class="address-ta">திருச்சி மெயின் ரோடு, மேலூர்</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="section about" id="about">
+  <div class="section-inner">
+    <div class="about-grid">
+      <div class="about-visual fade-up">
+        <div class="about-img-box">
+          <div class="about-img-pattern"></div>
+          <div class="about-img-content">
+            <div class="about-cross">✚</div>
+            <div class="about-img-text">Caring for<br/>Melur Families</div>
+          </div>
+        </div>
+        <div class="about-women-badge">Women-Owned</div>
+        <div class="about-year-badge">
+          <div class="about-year">625106</div>
+          <div class="about-year-label">Melur, TN</div>
+        </div>
+      </div>
+      <div class="fade-up d1">
+        <div class="section-tag"><span>About Us · எங்களைப் பற்றி</span></div>
+        <h2 class="section-title-en">A Trusted Name in<br/>Melur Healthcare</h2>
+        <p class="section-title-ta">மேலூரின் நம்பகமான மருத்துவமனை</p>
+        <div class="section-divider"></div>
+        <p class="section-desc">Located at the heart of Melur on Trichy Main Road, Melur Medical Centre is a women-owned healthcare institution dedicated to delivering accessible, affordable, and compassionate medical care to every patient who walks through our doors — any hour of the day.</p>
+        <div class="about-points">
+          <div class="about-point">
+            <span class="about-point-icon">🏥</span>
+            <div>
+              <div class="about-point-en">General Medicine — Complete primary care for all ages</div>
+              <div class="about-point-ta">பொது மருத்துவம் — அனைத்து வயதினருக்கும் சிகிச்சை</div>
+            </div>
+          </div>
+          <div class="about-point">
+            <span class="about-point-icon">🚑</span>
+            <div>
+              <div class="about-point-en">24/7 Emergency — Always ready when you need us most</div>
+              <div class="about-point-ta">24 மணி நேர அவசர சிகிச்சை — எப்போதும் தயார்</div>
+            </div>
+          </div>
+          <div class="about-point">
+            <span class="about-point-icon">👩‍⚕️</span>
+            <div>
+              <div class="about-point-en">Women-Led — Especially sensitive to women's health needs</div>
+              <div class="about-point-ta">பெண் நலன் — மகளிர் நலனில் சிறப்பு கவனம்</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="section services" id="services">
+  <div class="section-inner">
+    <div class="fade-up" style="text-align:center;">
+      <div class="section-tag" style="justify-content:center;"><span>Departments · துறைகள்</span></div>
+      <h2 class="section-title-en">Medical Services We Offer</h2>
+      <p class="section-title-ta">நாங்கள் வழங்கும் மருத்துவ சேவைகள்</p>
+      <div class="section-divider" style="margin:0 auto 28px;"></div>
+    </div>
+    <div class="services-grid">
+      <div class="service-card fade-up d1">
+        <div class="service-icon-wrap">🩺</div>
+        <div class="service-title-en">General Medicine</div>
+        <div class="service-title-ta">பொது மருத்துவம்</div>
+        <div class="service-desc">Comprehensive diagnosis and treatment for fever, infections, chronic conditions, lifestyle diseases, and routine health check-ups for all age groups.</div>
+      </div>
+      <div class="service-card fade-up d2">
+        <div class="service-icon-wrap">🚨</div>
+        <div class="service-title-en">Emergency Care</div>
+        <div class="service-title-ta">அவசர சிகிச்சை</div>
+        <div class="service-desc">Round-the-clock emergency services available 24 hours, 7 days a week. Immediate care for accidents, sudden illness, and critical health situations.</div>
+      </div>
+      <div class="service-card fade-up d3">
+        <div class="service-icon-wrap">💊</div>
+        <div class="service-title-en">Outpatient (OPD)</div>
+        <div class="service-title-ta">வெளிநோயாளர் சேவை</div>
+        <div class="service-desc">Walk-in consultations for all general health concerns. Prescriptions, follow-up consultations, and routine investigations handled efficiently.</div>
+      </div>
+      <div class="service-card fade-up d4">
+        <div class="service-icon-wrap">🧪</div>
+        <div class="service-title-en">Diagnostics</div>
+        <div class="service-title-ta">கண்டறிதல் சேவை</div>
+        <div class="service-desc">Basic laboratory and diagnostic investigations to support accurate diagnosis and treatment planning for our patients.</div>
+      </div>
+      <div class="service-card fade-up d5">
+        <div class="service-icon-wrap">💉</div>
+        <div class="service-title-en">Vaccinations</div>
+        <div class="service-title-ta">தடுப்பூசி சேவை</div>
+        <div class="service-desc">Preventive immunization for children and adults including routine vaccines and travel vaccinations as recommended by health guidelines.</div>
+      </div>
+      <div class="service-card fade-up d1">
+        <div class="service-icon-wrap">🩸</div>
+        <div class="service-title-en">Chronic Disease Management</div>
+        <div class="service-title-ta">நாள்பட்ட நோய் மேலாண்மை</div>
+        <div class="service-desc">Ongoing care and monitoring for diabetes, hypertension, thyroid disorders, and other long-term conditions with personalised treatment plans.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="section why" id="why">
+  <div class="section-inner">
+    <div class="fade-up">
+      <div class="section-tag"><span>Why Choose Us · ஏன் தேர்வு செய்யணும்</span></div>
+      <h2 class="section-title-en">What Sets Us Apart</h2>
+      <p class="section-title-ta">எங்கள் சிறப்பு என்னவென்று</p>
+      <div class="section-divider"></div>
+    </div>
+    <div class="why-grid">
+      <div class="why-card fade-up d1">
+        <div class="why-number">01</div>
+        <div class="why-title-en">Round-The-Clock Emergency</div>
+        <div class="why-title-ta">24/7 அவசர சேவை</div>
+        <div class="why-desc">Medical emergencies don't follow a schedule. We're here every hour of every day to provide immediate care when it matters most.</div>
+      </div>
+      <div class="why-card fade-up d2">
+        <div class="why-number">02</div>
+        <div class="why-title-en">Women-Owned & Led</div>
+        <div class="why-title-ta">பெண்களால் நடத்தப்படுகிறது</div>
+        <div class="why-desc">A healthcare space that is especially sensitive to women's health concerns — providing a comfortable, safe environment for all patients.</div>
+      </div>
+      <div class="why-card fade-up d3">
+        <div class="why-number">03</div>
+        <div class="why-title-en">Community-Rooted Care</div>
+        <div class="why-title-ta">சமூக அக்கறை</div>
+        <div class="why-desc">Deeply embedded in the Melur community, we understand local health patterns and provide culturally sensitive, affordable care.</div>
+      </div>
+      <div class="why-card fade-up d4">
+        <div class="why-number">04</div>
+        <div class="why-title-en">Accessible Location</div>
+        <div class="why-title-ta">எளிதாக வரக்கூடிய இடம்</div>
+        <div class="why-desc">Conveniently located on Trichy Main Road — easily reachable from all parts of Melur and the surrounding villages and towns.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- APPOINTMENT -->
+<section class="section appointment" id="appointment">
+  <div class="section-inner">
+    <div class="appointment-grid">
+      <div class="fade-up">
+        <div class="section-tag"><span>Appointments · சந்திப்பு</span></div>
+        <h2 class="section-title-en">Book Your<br/>Appointment</h2>
+        <p class="section-title-ta">உங்கள் சந்திப்பை பதிவு செய்யுங்கள்</p>
+        <div class="section-divider"></div>
+        <p class="section-desc">Fill out the form and our team will confirm your appointment promptly. For emergencies, please visit us directly — we are open 24/7.</p>
+        <div class="appt-info-card">
+          <div class="appt-info-item">
+            <span class="appt-info-icon">🕐</span>
+            <div>
+              <div class="appt-info-label-en">Working Hours</div>
+              <div class="appt-info-label-ta">நேரம்</div>
+              <div class="appt-info-value">Open 24 Hours, 7 Days a Week</div>
+            </div>
+          </div>
+          <div class="appt-info-item">
+            <span class="appt-info-icon">📍</span>
+            <div>
+              <div class="appt-info-label-en">Location</div>
+              <div class="appt-info-label-ta">இடம்</div>
+              <div class="appt-info-value">712, Trichy Main Rd, Melur,<br/>Tamil Nadu 625106</div>
+            </div>
+          </div>
+          <div class="appt-info-item">
+            <span class="appt-info-icon">🏥</span>
+            <div>
+              <div class="appt-info-label-en">Department</div>
+              <div class="appt-info-label-ta">துறை</div>
+              <div class="appt-info-value">General Medicine</div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="appt-form fade-up d2">
+        <div id="formContainer">
+          <div class="form-title">Request an Appointment</div>
+          <div class="form-title-ta">சந்திப்பு பதிவு செய்யவும்</div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Full Name <span class="form-label-ta">· பெயர்</span></label>
+              <input type="text" class="form-input" placeholder="உங்கள் பெயர்" id="fname"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Age <span class="form-label-ta">· வயது</span></label>
+              <input type="number" class="form-input" placeholder="Age" id="fage" min="0" max="120"/>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Phone <span class="form-label-ta">· தொலைபேசி</span></label>
+              <input type="tel" class="form-input" placeholder="+91 XXXXXXXXXX" id="fphone"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Gender <span class="form-label-ta">· பாலினம்</span></label>
+              <select class="form-input" id="fgender">
+                <option value="">Select / தேர்ந்தெடுக்கவும்</option>
+                <option value="male">Male / ஆண்</option>
+                <option value="female">Female / பெண்</option>
+                <option value="other">Other / மற்றவை</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-row">
+            <div class="form-group">
+              <label class="form-label">Preferred Date <span class="form-label-ta">· தேதி</span></label>
+              <input type="date" class="form-input" id="fdate"/>
+            </div>
+            <div class="form-group">
+              <label class="form-label">Preferred Time <span class="form-label-ta">· நேரம்</span></label>
+              <select class="form-input" id="ftime">
+                <option value="">Select Time</option>
+                <option>Morning (8 AM – 12 PM)</option>
+                <option>Afternoon (12 PM – 4 PM)</option>
+                <option>Evening (4 PM – 8 PM)</option>
+                <option>Night (8 PM – 12 AM)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Reason for Visit <span class="form-label-ta">· வருகையின் காரணம்</span></label>
+            <textarea class="form-input" placeholder="Briefly describe your symptoms or reason for visit..." id="freason"></textarea>
+          </div>
+          <button class="form-submit" onclick="submitForm()">Confirm Appointment</button>
+        </div>
+        <div class="form-success" id="formSuccess">
+          <div class="form-success-icon">✅</div>
+          <div class="form-success-title">Appointment Request Received!</div>
+          <p style="font-size:14px;color:#3A4A5C;margin:8px 0 16px;line-height:1.7;">Thank you! Our team will contact you shortly to confirm your appointment at Melur Medical Centre.</p>
+          <div class="form-title-ta">நன்றி! உங்கள் சந்திப்பு கோரிக்கை பெறப்பட்டது. நாங்கள் விரைவில் தொடர்பு கொள்கிறோம்.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EMERGENCY CTA -->
+<section class="emergency">
+  <div class="emergency-inner">
+    <div class="emergency-label">Emergency Services</div>
+    <h2 class="emergency-title-en">Medical Emergency?<br/>We Are Always Here.</h2>
+    <p class="emergency-title-ta">மருத்துவ அவசரநிலையா? நாங்கள் எப்போதும் தயார்.</p>
+    <a href="tel:+91" class="emergency-cta">🚑 &nbsp; Call Emergency Now</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-brand-name">Melur Medical Centre</div>
+      <div class="footer-brand-ta">மேலூர் மெடிக்கல் சென்டர்</div>
+      <div class="footer-brand-desc">Your trusted healthcare partner in Melur — providing compassionate general medicine and 24/7 emergency care to the families of Melur, Tamil Nadu.</div>
+    </div>
+    <div>
+      <div class="footer-heading">Quick Links</div>
+      <ul class="footer-links">
+        <li><a href="#about">About Us</a></li>
+        <li><a href="#services">Our Services</a></li>
+        <li><a href="#why">Why Choose Us</a></li>
+        <li><a href="#appointment">Book Appointment</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="footer-heading">Visit Us</div>
+      <div class="footer-info-item">
+        <span class="footer-info-icon">📍</span>
+        <span>712, Trichy Main Rd,<br/>Melur, Tamil Nadu 625106</span>
+      </div>
+      <div class="footer-info-item">
+        <span class="footer-info-icon">🕐</span>
+        <span>Open 24 Hours, 7 Days</span>
+      </div>
+      <div class="footer-info-item">
+        <span class="footer-info-icon">🏥</span>
+        <span>General Medicine</span>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <div class="footer-copy">© 2025 Melur Medical Centre. All rights reserved.</div>
+    <div class="footer-women">♀ Women-Owned Business · பெண் நிறுவனம்</div>
+  </div>
+</footer>
+
+<script>
+// Navbar scroll effect
+window.addEventListener('scroll',()=>{
+  document.getElementById('navbar').classList.toggle('scrolled',window.scrollY>60);
+});
+
+// Set min date for appointment form
+const dateInput=document.getElementById('fdate');
+if(dateInput){const t=new Date();dateInput.min=t.toISOString().split('T')[0];}
+
+// Scroll animation observer
+const observer=new IntersectionObserver((entries)=>{
+  entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('visible');}});
+},{threshold:0.1});
+document.querySelectorAll('.fade-up').forEach(el=>observer.observe(el));
+
+// Form submit — WhatsApp
+function submitForm(){
+  const name=document.getElementById('fname').value.trim();
+  const phone=document.getElementById('fphone').value.trim();
+  const age=document.getElementById('fage').value.trim();
+  const gender=document.getElementById('fgender').value;
+  const date=document.getElementById('fdate').value;
+  const time=document.getElementById('ftime').value;
+  const reason=document.getElementById('freason').value.trim();
+
+  if(!name||!phone||!date){
+    alert('Please fill in your Name, Phone, and preferred Date.');
+    return;
+  }
+
+  // ── CHANGE THIS NUMBER to hospital WhatsApp number when ready ──
+  const WHATSAPP_NUMBER = '919360623959';
+  // ──────────────────────────────────────────────────────────────
+
+  const msg =
+    `🏥 *New Appointment Request*\n`+
+    `*Melur Medical Centre*\n`+
+    `─────────────────────\n`+
+    `👤 *Name:* ${name}\n`+
+    `📞 *Phone:* ${phone}\n`+
+    `🎂 *Age:* ${age||'Not specified'}\n`+
+    `⚧ *Gender:* ${gender||'Not specified'}\n`+
+    `📅 *Date:* ${date}\n`+
+    `🕐 *Time:* ${time||'Not specified'}\n`+
+    `📝 *Reason:* ${reason||'Not specified'}\n`+
+    `─────────────────────\n`+
+    `_Sent from Melur Medical Centre website_`;
+
+  const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+  window.open(url,'_blank');
+
+  document.getElementById('formContainer').style.display='none';
+  document.getElementById('formSuccess').style.display='block';
+}
+</script>
+</body>
+</html>
